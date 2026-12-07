@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const config = require("./utils/config");
 const { testConnection } = require("./utils/connection");
 const supplierRoutes = require("./routes/supplierRoutes");
@@ -8,9 +9,10 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/", (req, res) => {
-  res.json({ message: "Supplier Management System API is running!" });
+  res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
 app.use("/api/suppliers", supplierRoutes);
